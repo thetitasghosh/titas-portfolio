@@ -6,6 +6,13 @@ import { nav, social } from "@/data/navigation";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
 import { Button } from "../ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetClose,
+} from "../ui/sheet";
 import gsap from "gsap";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -13,11 +20,6 @@ const Header = () => {
   const [open, setOpen] = useState(false);
   const path = usePathname();
   useLayoutEffect(() => {
-    // const title = new SplitType(".split-text-yourmaker", {
-    //   types: "lines",
-    // });
-    // const line = new SplitType(".split-text-sum", { types: "lines" });
-    // const desc = new SplitType(".yourmaker-desc", { types: "chars" });
     const ctx = gsap.context(() => {
       let tl = gsap.timeline({
         delay: 2.5,
@@ -31,32 +33,32 @@ const Header = () => {
     return () => ctx.revert();
   }, []);
   return (
-    <motion.div
-      initial={{
-        height: "64px",
-        top: 0,
-      }}
-      animate={{
-        height: open ? "260px" : "64px",
-        top: 10,
-        transition: { duration: 0.5, ease: "easeInOut" },
-      }}
-      className="redd Header fixed right-0 top-0 z-50 flex h-16 w-full items-center justify-between py-2 backdrop-blur-sm selection:bg-neutral-100"
-    >
-      <div
-        id="container"
-        className="redd flex h-full w-full flex-col items-center justify-between gap-1 overflow-hidden rounded-md bg-transparent px-6 dark:border-neutral-900 dark:bg-neutral-800 tablet:px-12 desktop:px-24"
+    <>
+      <motion.div
+        initial={{
+          top: 0,
+        }}
+        animate={{
+          top: 10,
+          transition: { duration: 0.5, ease: "easeInOut" },
+        }}
+        className="Header fixed right-0 top-0 z-50 flex h-16 w-full items-center justify-between py-2 backdrop-blur-sm selection:bg-neutral-100"
       >
-        <div className="redd flex h-11 w-full items-center justify-between">
-          <div id="logo" className="redd h-11 font-medium text-black">
+        <div
+          id="container"
+          className="flex h-full w-full items-center justify-between gap-1 overflow-hidden rounded-md bg-transparent px-6 dark:bg-neutral-800 tablet:px-12 desktop:px-24"
+        >
+          {/* Logo */}
+          <div id="logo" className="h-11 font-medium">
             <Link
               href={"/"}
-              className="flex size-full items-center justify-center text-xl font-semibold"
+              className="flex size-full items-center justify-center text-xl font-semibold text-black"
             >
               <span className="capitalize">titas ghosh</span>
-              {/* <SvgTextTitas /> */}
             </Link>
           </div>
+
+          {/* Desktop nav */}
           <div id="menu-desktop" className="hidden gap-5 laptop:flex">
             {nav.map((data, i) => {
               return (
@@ -76,17 +78,17 @@ const Header = () => {
               );
             })}
           </div>
+
+          {/* Mobile hamburger */}
           <div
             id="menu-mobile"
-            className="redd flex h-11 items-center justify-center mix-blend-difference laptop:hidden"
+            className="flex h-11 items-center justify-center laptop:hidden"
           >
             <Button
-              className="group bg-transparent text-black"
-              // variant="outline"
+              className="group bg-transparent text-black hover:bg-transparent hover:text-black"
               size="icon"
-              onClick={() => setOpen((prevState) => !prevState)}
-              aria-expanded={open}
-              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={() => setOpen(true)}
+              aria-label="Open menu"
             >
               <svg
                 className="pointer-events-none"
@@ -100,57 +102,66 @@ const Header = () => {
                 strokeLinejoin="round"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                <path
-                  d="M4 12L20 12"
-                  className="origin-center -translate-y-[7px] transition-all duration-300 [transition-timing-function:cubic-bezier(.5,.85,.25,1.1)] group-aria-expanded:translate-x-0 group-aria-expanded:translate-y-0 group-aria-expanded:rotate-[315deg]"
-                />
-                <path
-                  d="M4 12H20"
-                  className="origin-center transition-all duration-300 [transition-timing-function:cubic-bezier(.5,.85,.25,1.8)] group-aria-expanded:rotate-45"
-                />
-                <path
-                  d="M4 12H20"
-                  className="origin-center translate-y-[7px] transition-all duration-300 [transition-timing-function:cubic-bezier(.5,.85,.25,1.1)] group-aria-expanded:translate-y-0 group-aria-expanded:rotate-[135deg]"
-                />
+                <path d="M4 6H20" />
+                <path d="M4 12H20" />
+                <path d="M4 18H20" />
               </svg>
             </Button>
           </div>
         </div>
-        <div className="redd 00 flex size-full flex-col items-end justify-center gap-2 overflow-hidden pr-5 mix-blend-difference">
-          {nav.map((data, i) => {
-            return (
-              <Link
-                onClick={() => setOpen(!open)}
-                href={data.route}
-                key={i}
-                className="mix-blend-difference"
-              >
-                {data.label}
+      </motion.div>
+
+      {/* Mobile Sheet */}
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetContent
+          side="right"
+          className="flex w-[280px] flex-col bg-black px-6 border-black py-8"
+        >
+          <SheetHeader className="mb-8">
+            <SheetTitle className="text-left text-lg font-semibold text-white">
+              Menu
+            </SheetTitle>
+          </SheetHeader>
+
+          {/* Nav links */}
+          <nav className="flex flex-1 flex-col gap-6">
+            {nav.map((data, i) => (
+              <SheetClose asChild key={i}>
+                <Link
+                  href={data.route}
+                  className={cn(
+                    "text-2xl font-medium text-neutral-400 transition-colors duration-200 hover:text-white",
+                    {
+                      "font-semibold text-white": path === data.route,
+                    },
+                  )}
+                >
+                  {data.label}
+                </Link>
+              </SheetClose>
+            ))}
+          </nav>
+
+          {/* Social icons */}
+          <div className="flex items-center gap-1 pt-6 border-t border-neutral-800">
+            {social.map((data, i) => (
+              <Link href={data.route} target="_blank" key={i}>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="[&_svg]:size-5 text-neutral-400 hover:text-white hover:bg-neutral-800"
+                >
+                  {data.icon}
+                </Button>
               </Link>
-            );
-          })}
-          <div className="redd flex items-center">
-            {social.map((data, i) => {
-              return (
-                <div key={i}>
-                  <Link href={data.route} target="_blank">
-                    <Button
-                      variant={"ghost"}
-                      size={"icon"}
-                      className="[&_svg]:size-5"
-                    >
-                      {data.icon}
-                    </Button>
-                  </Link>
-                </div>
-              );
-            })}
+            ))}
           </div>
-        </div>
-      </div>
-    </motion.div>
+        </SheetContent>
+      </Sheet>
+    </>
   );
 };
+
 
 export default Header;
 function SvgTextTitas() {
