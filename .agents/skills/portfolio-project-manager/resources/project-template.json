@@ -1,0 +1,20 @@
+{
+  "id": null,
+  "slug": "project-slug",
+  "site": "https://example.com/",
+  "title": "Project Title",
+  "service": "Design & Development",
+  "date": "2026",
+  "color": "project-color-key",
+  "cover_img": "/assets/works/project-slug/hero_section.png",
+  "cover_video": "/assets/works/project-slug/project-slug-cover.webm",
+  "desktop_mock": [
+    "/assets/works/project-slug/desktop_1.webp"
+  ],
+  "laptop_mock": [
+    "/assets/works/project-slug/laptop_1.webp"
+  ],
+  "mobile_mock": [
+    "/assets/works/project-slug/m1.webp"
+  ]
+}

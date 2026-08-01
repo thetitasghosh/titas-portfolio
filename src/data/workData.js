@@ -25,4 +25,52 @@ export const WORKS = [
       "/assets/works/yourmaker/m3.webp",
     ],
   },
+  {
+    id: 2,
+    slug: "susmita-nursery",
+    site: "https://susmitanursery.in/",
+    title: "Susmita Nursery",
+    service: "Design & Development",
+    date: "2026",
+    color: "susmita-nursery",
+    cover_img: "/assets/works/susmita-nursery/hero_section.png",
+    cover_video: "/assets/works/susmita-nursery/susmita-nursery-cover.webm",
+    desktop_mock: [
+      "/assets/works/susmita-nursery/desktop_1.png",
+      "/assets/works/susmita-nursery/desktop_2.png",
+    ],
+    laptop_mock: [
+      "/assets/works/susmita-nursery/laptop_1.png",
+      "/assets/works/susmita-nursery/laptop_2.png",
+    ],
+    mobile_mock: [
+      "/assets/works/susmita-nursery/m1.png",
+      "/assets/works/susmita-nursery/m2.png",
+      "/assets/works/susmita-nursery/m3.png",
+    ],
+  },
+  {
+    id: 3,
+    slug: "kushal-portfolio",
+    site: "https://kushalportfolio.in/",
+    title: "Kushal Portfolio",
+    service: "Design & Development",
+    date: "2026",
+    color: "kushal-portfolio",
+    cover_img: "/assets/works/kushal-portfolio/hero_section.png",
+    cover_video: "/assets/works/kushal-portfolio/kushal-portfolio-cover.webm",
+    desktop_mock: [
+      "/assets/works/kushal-portfolio/desktop_1.png",
+      "/assets/works/kushal-portfolio/desktop_2.png",
+    ],
+    laptop_mock: [
+      "/assets/works/kushal-portfolio/laptop_1.png",
+      "/assets/works/kushal-portfolio/laptop_2.png",
+    ],
+    mobile_mock: [
+      "/assets/works/kushal-portfolio/m1.png",
+      "/assets/works/kushal-portfolio/m2.png",
+      "/assets/works/kushal-portfolio/m3.png",
+    ],
+  },
 ];

@@ -39,7 +39,7 @@ const WorkSection = () => {
           (Works)
         </p>
       </div>
-      <div id="works" className="redd WorkFram h-full w-full p-5 laptop:p-20">
+      <div id="works" className="redd WorkFram h-full w-full p-5 laptop:p-20 flex flex-col gap-12 tablet:gap-16 laptop:gap-24">
         {WORKS.map((data, i) => {
           return (
             <Link key={i} href={`/work/${data.slug}`}>

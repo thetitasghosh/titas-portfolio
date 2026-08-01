@@ -159,6 +159,7 @@ const WorkListPage = () => {
                     <video
                       src={activeVideo}
                       className="h-full w-full object-cover"
+                      style={activeVideo?.includes("susmita-nursery") ? { transform: "scale(1.2)" } : undefined}
                       loop
                       autoPlay
                       muted

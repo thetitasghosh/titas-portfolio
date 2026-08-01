@@ -17,6 +17,8 @@ const Cursor = ({ children, color }) => {
             "bg-neutral-900": Color === "neutral-900",
             "bg-orange-500": Color === "yourmaker",
             "bg-green-500": Color === "exelth",
+            "bg-green-600": Color === "susmita-nursery",
+            "bg-blue-600": Color === "kushal-portfolio",
             "bg-blue-800": Color === "egostix-engineering",
             "bg-blue-500": Color === "egostix-media",
           },

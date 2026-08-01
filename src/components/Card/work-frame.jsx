@@ -16,6 +16,10 @@ const WorkFrame = ({ title, service, date, cover_img, cover_video, color }) => {
           {
             "to-030% bg-gradient-to-tr from-white from-20% via-yourmaker via-50% to-white":
               Color === "yourmaker",
+            "to-030% bg-gradient-to-tr from-white from-20% via-nursery via-50% to-white":
+              Color === "susmita-nursery",
+            "to-030% bg-gradient-to-tr from-white from-20% via-kushal via-50% to-white":
+              Color === "kushal-portfolio",
           },
         )}
       >
@@ -31,7 +35,8 @@ const WorkFrame = ({ title, service, date, cover_img, cover_video, color }) => {
         >
           <video
             src={cover_video}
-            className="size-full object-contain"
+            className="size-full object-cover"
+            style={{ transform: "scale(1.15)" }}
             width={1980}
             height={1080}
             loop

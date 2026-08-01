@@ -33,6 +33,8 @@ const config = {
         ScienceBlueDark: "#0156CF",
         AthensGray: "#F2F2F4",
         yourmaker: "#f26522",
+        nursery: "#16a34a",
+        kushal: "#3b82f6",
       },
       // fontFamily:{
       //   sans:['var(--RethinkSan)']

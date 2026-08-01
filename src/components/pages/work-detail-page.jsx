@@ -4,9 +4,10 @@ import React from "react";
 import Image from "next/image";
 import { Link } from "next-view-transitions";
 import { motion } from "framer-motion";
-import { ArrowLeft, ExternalLink, Calendar, Compass, Layers } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, Calendar, Compass, Layers } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { WORKS } from "@/data/workData";
 
 export default function WorkDetailPage({ workitem }) {
   if (!workitem) {
@@ -23,14 +24,21 @@ export default function WorkDetailPage({ workitem }) {
   // Brand color mapper for dynamic UI components and atmospheric ambient lights
   const colorMap = {
     yourmaker: "#f26522",
+    "susmita-nursery": "#16a34a",
+    "kushal-portfolio": "#3b82f6",
   };
   const brandColor = colorMap[workitem.color] || "#0071E3";
+  
+  // Calculate previous and next projects dynamically
+  const currentIndex = WORKS.findIndex((item) => item.slug === workitem.slug);
+  const prevProject = WORKS[(currentIndex - 1 + WORKS.length) % WORKS.length];
+  const nextProject = WORKS[(currentIndex + 1) % WORKS.length];
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-neutral-50/20 dark:bg-neutral-950/80 px-6 py-20 tablet:px-10 laptop:px-16 pb-32">
       {/* Background grids and glowing gradients */}
       <div className="absolute inset-0 -z-10 bg-grid-small-neutral-200/40 dark:bg-grid-small-neutral-900/15" />
-      <div 
+      <div
         className="absolute top-0 left-1/2 -z-10 h-[550px] w-full max-w-7xl -translate-x-1/2 opacity-35 blur-[120px] pointer-events-none rounded-full dark:opacity-20"
         style={{
           background: `radial-gradient(circle, ${brandColor}30 0%, transparent 70%)`
@@ -38,7 +46,7 @@ export default function WorkDetailPage({ workitem }) {
       />
 
       <div className="mx-auto max-w-5xl space-y-16">
-        
+
         {/* Breadcrumb Navigation */}
         <motion.div
           initial={{ opacity: 0, x: -10 }}
@@ -46,8 +54,8 @@ export default function WorkDetailPage({ workitem }) {
           transition={{ duration: 0.4, ease: "easeOut" }}
           className="pt-4"
         >
-          <Link 
-            href="/work" 
+          <Link
+            href="/work"
             className="group inline-flex items-center gap-2 rounded-full border border-neutral-200/60 bg-white/70 px-4 py-1.5 text-xs font-medium text-neutral-600 shadow-[0_1px_2px_rgba(0,0,0,0.02)] backdrop-blur-sm transition-all duration-300 hover:border-neutral-300 hover:text-neutral-900 dark:border-neutral-800/60 dark:bg-neutral-900/80 dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-neutral-100"
           >
             <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-1" />
@@ -66,8 +74,8 @@ export default function WorkDetailPage({ workitem }) {
             >
               {workitem.title}
             </motion.h1>
-            
-            <motion.div 
+
+            <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
@@ -90,7 +98,7 @@ export default function WorkDetailPage({ workitem }) {
             transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           >
             <Link target="_blank" href={workitem.site}>
-              <Button 
+              <Button
                 className="group gap-2 rounded-full px-6 text-white shadow-lg transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
                 style={{
                   backgroundColor: brandColor,
@@ -106,7 +114,7 @@ export default function WorkDetailPage({ workitem }) {
 
         {/* Display Showcase Content */}
         <div className="space-y-20">
-          
+
           {/* Cover Showcase */}
           {workitem.cover_img && (
             <motion.div
@@ -140,7 +148,7 @@ export default function WorkDetailPage({ workitem }) {
                   Full widescreen layout experience and system dashboards.
                 </p>
               </div>
-              
+
               <div className="space-y-12">
                 {workitem.desktop_mock.map((mockUrl, i) => (
                   <motion.div
@@ -149,38 +157,36 @@ export default function WorkDetailPage({ workitem }) {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                    className="relative overflow-hidden rounded-xl border border-neutral-200/70 bg-white shadow-2xl dark:border-neutral-800/70 dark:bg-neutral-900"
+                    className="relative overflow-hidden rounded-xl border border-neutral-200/50 dark:border-neutral-800/50 shadow-xl"
                   >
                     {/* Safari Header */}
-                    <div className="flex items-center justify-between border-b border-neutral-200 bg-neutral-50 px-4 py-3 dark:border-neutral-800 dark:bg-neutral-950">
+                    <div className="flex items-center justify-between border-b border-neutral-200 bg-neutral-100 px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900">
                       {/* Close/Minimize/Maximize dots */}
                       <div className="flex items-center gap-1.5">
                         <div className="h-3 w-3 rounded-full bg-[#ff5f56]" />
                         <div className="h-3 w-3 rounded-full bg-[#ffbd2e]" />
                         <div className="h-3 w-3 rounded-full bg-[#27c93f]" />
                       </div>
-                      
+
                       {/* Address bar */}
-                      <div className="flex items-center gap-1.5 rounded bg-neutral-100 px-6 py-1 text-[11px] text-neutral-400 dark:bg-neutral-900 dark:text-neutral-500 w-full max-w-sm mx-auto justify-center font-mono select-none">
+                      <div className="flex items-center gap-1.5 rounded bg-neutral-200/50 px-6 py-1 text-[11px] text-neutral-400 dark:bg-neutral-950/50 dark:text-neutral-500 w-full max-w-sm mx-auto justify-center font-mono select-none">
                         <Compass className="h-3 w-3 opacity-60" />
                         <span className="truncate">{workitem.site.replace(/https?:\/\/(www\.)?/, '')}</span>
                       </div>
-                      
+
                       {/* Offset balancer */}
                       <div className="w-12" />
                     </div>
-                    
+
                     {/* Mock screenshot */}
-                    <div className="bg-neutral-50 dark:bg-neutral-950 p-2">
-                      <div className="overflow-hidden rounded-lg border border-neutral-200/40 dark:border-neutral-800/40 bg-white dark:bg-neutral-900">
-                        <Image
-                          alt={`Desktop layout mockup ${i + 1}`}
-                          src={mockUrl}
-                          width={1920}
-                          height={1080}
-                          className="w-full h-auto object-contain"
-                        />
-                      </div>
+                    <div className="w-full">
+                      <Image
+                        alt={`Desktop layout mockup ${i + 1}`}
+                        src={mockUrl}
+                        width={1920}
+                        height={1080}
+                        className="w-full h-auto object-contain"
+                      />
                     </div>
                   </motion.div>
                 ))}
@@ -208,9 +214,9 @@ export default function WorkDetailPage({ workitem }) {
                     whileInView={{ opacity: 1, scale: 1, y: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                    className="relative overflow-hidden rounded-xl border border-neutral-200/80 bg-white p-2.5 shadow-xl dark:border-neutral-800/80 dark:bg-neutral-900"
+                    className="relative overflow-hidden rounded-xl"
                   >
-                    <div className="overflow-hidden rounded-lg border border-neutral-100 bg-neutral-50 dark:border-neutral-850 dark:bg-neutral-950 aspect-[16/10] w-full">
+                    <div className="overflow-hidden rounded-lg aspect-[16/10] w-full">
                       <Image
                         alt={`Laptop layout mockup ${i + 1}`}
                         src={mockUrl}
@@ -237,39 +243,24 @@ export default function WorkDetailPage({ workitem }) {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 gap-12 tablet:grid-cols-2 laptop:grid-cols-3">
+              <div className="grid grid-cols-1 gap-8 tablet:grid-cols-2 laptop:grid-cols-3">
                 {workitem.mobile_mock.map((mockUrl, i) => (
                   <motion.div
                     key={`mobile-${i}`}
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, scale: 0.98, y: 30 }}
+                    whileInView={{ opacity: 1, scale: 1, y: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                    className="flex justify-center"
+                    className="relative overflow-hidden rounded-xl"
                   >
-                    {/* Device bezel frame container */}
-                    <div className="relative mx-auto w-[285px] h-[580px] rounded-[48px] border-[10px] border-neutral-900 bg-neutral-950 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.3)] ring-4 ring-neutral-800/40 dark:border-neutral-800 dark:ring-neutral-900/60 overflow-hidden flex flex-col justify-between">
-                      {/* Notch / Dynamic Island */}
-                      <div className="absolute top-3 left-1/2 z-20 h-4.5 w-24 -translate-x-1/2 rounded-full bg-neutral-900 dark:bg-neutral-800 flex items-center justify-end pr-4">
-                        <div className="w-1.5 h-1.5 rounded-full bg-neutral-950/60 dark:bg-neutral-900/60" />
-                      </div>
-                      
-                      {/* Speaker grill */}
-                      <div className="absolute top-0.5 left-1/2 z-20 h-0.5 w-10 -translate-x-1/2 rounded-full bg-neutral-800 dark:bg-neutral-700" />
-
-                      {/* Screen content */}
-                      <div className="relative w-full h-full overflow-hidden bg-neutral-100 dark:bg-neutral-950">
-                        <Image
-                          alt={`Mobile mockup ${i + 1}`}
-                          src={mockUrl}
-                          width={400}
-                          height={800}
-                          className="h-full w-full object-cover object-top"
-                        />
-                      </div>
-                      
-                      {/* Home indicator line */}
-                      <div className="absolute bottom-2 left-1/2 z-20 h-1 w-24 -translate-x-1/2 rounded-full bg-neutral-900/30 dark:bg-neutral-100/30" />
+                    <div className="overflow-hidden rounded-lg aspect-[9/16] w-full">
+                      <Image
+                        alt={`Mobile mockup ${i + 1}`}
+                        src={mockUrl}
+                        width={400}
+                        height={800}
+                        className="h-full w-full object-cover object-top"
+                      />
                     </div>
                   </motion.div>
                 ))}
@@ -277,6 +268,43 @@ export default function WorkDetailPage({ workitem }) {
             </div>
           )}
 
+        </div>
+
+        {/* Navigation Footer */}
+        <div className="grid grid-cols-1 gap-6 border-t border-neutral-200/60 pt-16 dark:border-neutral-800/40 tablet:grid-cols-2">
+          {/* Previous Project */}
+          <Link href={`/work/${prevProject.slug}`} className="group relative overflow-hidden rounded-2xl aspect-[21/9] border border-neutral-200/40 dark:border-neutral-800/40">
+            <div className="absolute inset-0 bg-black/50 group-hover:bg-black/60 transition-colors duration-300 z-10" />
+            <Image
+              src={prevProject.cover_img}
+              alt={prevProject.title}
+              fill
+              className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            />
+            <div className="absolute inset-0 flex flex-col justify-end p-6 z-20 text-white">
+              <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-widest text-white/70">
+                <ArrowLeft className="h-3 w-3" /> Previous Project
+              </span>
+              <h4 className="text-xl font-medium mt-1">{prevProject.title}</h4>
+            </div>
+          </Link>
+
+          {/* Next Project */}
+          <Link href={`/work/${nextProject.slug}`} className="group relative overflow-hidden rounded-2xl aspect-[21/9] border border-neutral-200/40 dark:border-neutral-800/40">
+            <div className="absolute inset-0 bg-black/50 group-hover:bg-black/60 transition-colors duration-300 z-10" />
+            <Image
+              src={nextProject.cover_img}
+              alt={nextProject.title}
+              fill
+              className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            />
+            <div className="absolute inset-0 flex flex-col justify-end items-end p-6 z-20 text-white w-full text-right">
+              <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-widest text-white/70">
+                Next Project <ArrowRight className="h-3 w-3" />
+              </span>
+              <h4 className="text-xl font-medium mt-1">{nextProject.title}</h4>
+            </div>
+          </Link>
         </div>
       </div>
     </div>
