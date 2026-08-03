@@ -28,7 +28,7 @@ export const WORKS = [
   {
     id: 2,
     slug: "susmita-nursery",
-    site: "https://susmitanursery.in/",
+    site: "https://susmitanursery.com/",
     title: "Susmita Nursery",
     service: "Design & Development",
     date: "2026",
@@ -52,8 +52,8 @@ export const WORKS = [
   {
     id: 3,
     slug: "kushal-portfolio",
-    site: "https://kushalportfolio.in/",
-    title: "Kushal Portfolio",
+    site: "https://kushalbiswas.in/",
+    title: "Kushal Biswas Portfolio",
     service: "Design & Development",
     date: "2026",
     color: "kushal-portfolio",
