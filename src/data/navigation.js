@@ -7,6 +7,7 @@ export const nav = [
   // {  label: "Home", route: "/" },
   { label: "About", route: "/about" },
   { label: "Work", route: "/work" },
+  { label: "Skills", route: "/skills" },
   { label: "Lab", route: "/lab" },
   { label: "View", route: "/view" },
   // { label: "Contact", route: "/contact" },

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { BetaAnalyticsDataClient } from "@google-analytics/data";
 
+export const dynamic = "force-dynamic";
+
 // 👇 Setting PropertyId
 const propertyId = process.env.GOOGLE_ANALYTICS_PROPERTY_ID;
 
