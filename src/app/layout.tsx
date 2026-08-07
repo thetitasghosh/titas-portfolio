@@ -7,6 +7,8 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Header from "@/components/global/Header";
 import Footer from "@/components/global/Footer";
+import ContactWidget from "@/components/global/ContactWidget";
+import { Toaster } from "@/components/ui/toaster";
 import "./globals.css";
 
 // const RethinkSan = Rethink_Sans({ subsets: ["latin"] });
@@ -101,6 +103,8 @@ export default function RootLayout({
             <GoogleAnalytics gaId="G-71NWJY69F8" />
             <Analytics />
             <Footer />
+            <ContactWidget />
+            <Toaster />
           </LenisScroll>
           {/* </ThemeProvider> */}
         </body>

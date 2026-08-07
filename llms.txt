@@ -15,20 +15,33 @@ The **About** page presents Titas Ghosh as a creator who merges design and devel
 
 ## Contact
 
-The **Contact** page provides visitors with details to reach Titas Ghosh, including an email address for inquiries.
+The site features a global, floating contact widget in the bottom-right corner. It triggers a mini contact form popup with essential inputs (Name, Email, and Message/Project Brief) and shows live availability status. On successful message submission, the widget provides visual animation feedback via a green tick mark icon (which automatically resets to the message icon 5 seconds later).
 
-[hello@titasghosh.com](mailto:hello@titasghosh.com)
+Email fallback: [hello@titasghosh.com](mailto:hello@titasghosh.com)
 
 ## Work
 
-The **Work** section showcases recent projects, highlighting Titas's ongoing commitment to high-quality work. Currently, the featured project is "Your Maker," with more coming soon.
+The **Work** section showcases recent design and development projects, highlighting Titas's ongoing commitment to high-quality code and fluid interfaces. 
 
 ### Links
-- [Your Maker](https://work/the-your-maker)
+- [Your Maker](https://www.yourmaker.in/) — Custom Design & Development (2025)
+- [Susmita Nursery](https://susmitanursery.com/) — E-commerce & Branding platform (2026)
+- [Kushal Biswas Portfolio](https://kushalbiswas.in/) — High-fidelity developer portfolio (2026)
+
+## Skills
+
+The **Skills** section outlines Titas's capabilities sitting at the intersection of design engineering, system automation, and product optimization.
+- **Front End Design**: Fluid interfaces using GSAP, Framer Motion, Tailwind, WebGL, Canvas.
+- **UI (User Interface)**: Strict typography hierarchies, responsive grids, and design systems.
+- **Boosts (Performance)**: Core Web Vitals, SSR, Next.js bundle-splitting, and SEO architecture.
+- **Internal Tools**: High-density telemetry boards, admin consoles, and database tooling.
+- **AI Integrations**: LLMs, agentic workflow pipelines, and vector semantic search.
+- **Marketing Systems**: Funnels tracking, automation, and email analytics pipelines.
+- **Inspiration & Research**: Editorial grids, brutalist architecture elements, and typographic curation.
 
 ## Lab
 
-The **Lab** section features recent experiments by Titas, showcasing innovative effects and interactive designs. Notable projects include:
+The **Lab** section features interactive web experiments, showcasing creative frontend engineering:
 - [Text Parallax Letter](https://parallax-3d-letter-titas.vercel.app/)
 - [Floating Image Gallery](https://image-gallary-five.vercel.app/)
 - [Horizontal Scroll Effect](https://horizontal-scroll-omega.vercel.app/)
