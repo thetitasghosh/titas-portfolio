@@ -15,7 +15,7 @@ import WorkFrame from "@/components/Card/work-frame";
 import WorkFrameComingSoon from "@/components/Card/work-frame-soon";
 
 const WorkListPage = () => {
-  const [viewMode, setViewMode] = useState("list");
+  const [viewMode, setViewMode] = useState("grid");
   const [activeVideo, setActiveVideo] = useState(null);
   const [isHovered, setIsHovered] = useState(false);
 
@@ -183,7 +183,7 @@ const WorkListPage = () => {
                     onLeave={handleLeave}
                   />
                 ))}
-                
+
                 {/* Coming soon row */}
                 <div className="flex items-center justify-between py-6 text-neutral-400/60 dark:text-neutral-600/60 cursor-not-allowed">
                   <div className="flex items-center gap-6">

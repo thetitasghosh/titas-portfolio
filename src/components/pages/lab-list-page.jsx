@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 import { LABS } from "@/data/labData";
 
 const LabListPage = () => {
-  const [viewMode, setViewMode] = useState("list");
+  const [viewMode, setViewMode] = useState("grid");
   const [activeVideo, setActiveVideo] = useState(null);
   const [isHovered, setIsHovered] = useState(false);
 
