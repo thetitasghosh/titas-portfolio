@@ -66,7 +66,12 @@ export const metadata: Metadata = {
     title: "Titas Ghosh — Creative Technologist & Product Builder",
     description:
       "Founder-minded developer working across strategy, design, and technology to build scalable digital products.",
-    images: ["/opengraph-image.png"],
+    images: [{
+      url: "/twitter-image.png", // YOU must add this
+      width: 1200,
+      height: 630,
+      alt: "Titas Ghosh — Creative Technologist & Product Builder",
+    },],
     creator: "@thetitasghosh", // only if you actually use this
   },
 
