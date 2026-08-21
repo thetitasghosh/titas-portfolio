@@ -56,7 +56,7 @@ const Footer = () => {
         {/* RIGHT — META */}
         <div className="flex flex-col items-start justify-between text-sm tablet:items-end">
           <div className="space-y-2 text-neutral-400">
-            <p>© 2025</p>
+            <p>© {new Date().getFullYear()}</p>
             <ISTClock />
           </div>
 
