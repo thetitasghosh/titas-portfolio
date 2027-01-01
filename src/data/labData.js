@@ -28,3 +28,34 @@ export const LABS = [
     url: "https://pixel-hover-effect.vercel.app/",
   },
 ];
+
+export const APPS = [
+  {
+    id: 1,
+    title: "Zenith",
+    platform: "macOS App",
+    status: "In Development",
+    gradient: "from-indigo-600 to-violet-800",
+    symbol: "⌘",
+    image: null,
+  },
+  {
+    id: 2,
+    title: "WebClip",
+    platform: "Chrome Extension",
+    status: "Prototyping",
+    gradient: "from-teal-500 to-emerald-700",
+    symbol: "🧩",
+    image: null,
+  },
+  {
+    id: 3,
+    title: "Aura",
+    platform: "Android App",
+    status: "Design Phase",
+    gradient: "from-orange-500 to-rose-600",
+    symbol: "🤖",
+    image: null,
+  },
+];
+
