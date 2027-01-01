@@ -1,7 +1,6 @@
 import React from "react";
 import { compileMDX } from "next-mdx-remote/rsc";
-import { promises as fs } from "fs";
-import path from "path";
+import { readViewPostSource } from "@/lib/view-posts";
 
 // Optional: import your custom MDX components
 import { Quote } from "@/components/Md/Quote";
@@ -11,12 +10,7 @@ import { Highlight } from "@/components/Md/Highlight";
 import { ArrowUpLeft } from "lucide-react";
 import { Link } from "next-view-transitions";
 export async function generateMetadata({ params }) {
-  const filePath = path.join(
-    process.cwd(),
-    "src/contents",
-    `${params.viewSlug}.mdx`,
-  );
-  const fileContent = await fs.readFile(filePath, "utf-8");
+  const fileContent = await readViewPostSource(params.viewSlug);
 
   const { frontmatter } = await compileMDX({
     source: fileContent,
@@ -26,32 +20,23 @@ export async function generateMetadata({ params }) {
   return {
     title: frontmatter.title,
     description: frontmatter.description,
-    // openGraph: {
-    //   title: frontmatter.title,
-    //   description: frontmatter.description,
-    //   url: `https://yourdomain.com/view/${params.slug}`,
-    //   images: [
-    //     {
-    //       url: frontmatter.image || "/default-og.png",
-    //       width: 1200,
-    //       height: 630,
-    //       alt: frontmatter.title,
-    //     },
-    //   ],
-    // },
-    // twitter: {
-    //   card: "summary_large_image",
-    //   title: frontmatter.title,
-    //   description: frontmatter.description,
-    //   images: [frontmatter.image || "/default-og.png"],
-    // },
+    openGraph: {
+      title: frontmatter.title,
+      description: frontmatter.description,
+      type: "article",
+      url: `/view/${params.viewSlug}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: frontmatter.title,
+      description: frontmatter.description,
+    },
   };
 }
 const ViewPost = async ({ params }) => {
   const { viewSlug } = params;
 
-  const filePath = path.join(process.cwd(), "src/contents", `${viewSlug}.mdx`);
-  const fileContent = await fs.readFile(filePath, "utf-8");
+  const fileContent = await readViewPostSource(viewSlug);
 
   const { content, frontmatter } = await compileMDX({
     source: fileContent,

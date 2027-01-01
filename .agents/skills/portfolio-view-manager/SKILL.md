@@ -23,12 +23,14 @@ publishedAt: "YYYY-MM-DD" # ISO Date of publication
 slug: "url-friendly-slug-in-kebab-case"
 date: "DD-MM-YYYY" # Display date format
 tags: ["perspective", "mindset", "theme1", "theme2"] # Array of relevant tags
+image: "/images/optional-cover.png" # Optional: overrides the first <Image /> for the dynamic OG card
 ---
 ```
 
 > [!NOTE]
 > - Use the current local date (e.g. from context metadata) for the `publishedAt` and `date` fields.
 > - Ensure the `slug` exactly matches the filename (e.g., `src/contents/<slug>.mdx`).
+> - `image` is optional: if omitted, the dynamic OG image generator automatically picks the first `<Image src="..." />` in the post, or renders a typographic card for text-only posts.
 
 ### 2. Available Custom MDX Components
 You should incorporate these custom UI components into the body of the MDX post to match the design style:
